@@ -3,7 +3,7 @@ new file mode 100644
 index 0000000..0dd2d75
 --- /dev/null
 +++ b/target/linux/mediatek/dts/mt7981b-cmcc-xr30-nand.dts
-@@ -0,0 +1,258 @@
+@@ -0,0 +1,275 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 +/*
 + * Copyright (C) 2023 Tianling Shen <cnsztl@immortalwrt.org>
