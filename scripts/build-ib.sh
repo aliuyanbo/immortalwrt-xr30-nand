@@ -2,18 +2,35 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-IMMORTALWRT_VERSION="${IMMORTALWRT_VERSION:-snapshot}"
-if [[ "$IMMORTALWRT_VERSION" == "snapshot" ]]; then
-    IB_SUBPATH="${IB_SUBPATH:-snapshots/targets/mediatek/filogic}"
-    IB_TARBALL="${IB_TARBALL:-immortalwrt-imagebuilder-mediatek-filogic.Linux-x86_64.tar.zst}"
+
+if [[ -n "${OPENWRT_SERIES:-}" ]]; then
+    MIRROR="${MIRROR:-https://downloads.openwrt.org}"
+    IB_VERSION="$(curl -fsSL --retry 3 --connect-timeout 15 "$MIRROR/releases/"         | sed -n 's/.*href="\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)\/.*/\1/p'         | grep -E "^${OPENWRT_SERIES}\.[0-9]+$"         | sort -V | tail -n 1)"
+    [[ -n "$IB_VERSION" ]] || {
+        echo "Unable to find latest OpenWrt release in series: $OPENWRT_SERIES" >&2
+        exit 1
+    }
+    IB_SUBPATH="releases/$IB_VERSION/targets/mediatek/filogic"
+    IB_TARBALL="openwrt-imagebuilder-$IB_VERSION-mediatek-filogic.Linux-x86_64.tar.zst"
+    IB_DIR_PREFIX="openwrt-imagebuilder"
 else
-    IB_SUBPATH="${IB_SUBPATH:-releases/$IMMORTALWRT_VERSION/targets/mediatek/filogic}"
-    IB_TARBALL="${IB_TARBALL:-immortalwrt-imagebuilder-$IMMORTALWRT_VERSION-mediatek-filogic.Linux-x86_64.tar.zst}"
+    IMMORTALWRT_VERSION="${IMMORTALWRT_VERSION:-snapshot}"
+    if [[ "$IMMORTALWRT_VERSION" == "snapshot" ]]; then
+        IB_SUBPATH="${IB_SUBPATH:-snapshots/targets/mediatek/filogic}"
+        IB_TARBALL="${IB_TARBALL:-immortalwrt-imagebuilder-mediatek-filogic.Linux-x86_64.tar.zst}"
+    else
+        IB_SUBPATH="${IB_SUBPATH:-releases/$IMMORTALWRT_VERSION/targets/mediatek/filogic}"
+        IB_TARBALL="${IB_TARBALL:-immortalwrt-imagebuilder-$IMMORTALWRT_VERSION-mediatek-filogic.Linux-x86_64.tar.zst}"
+    fi
 fi
 PROFILE="${PROFILE:-cmcc_rax3000m}"
 PACKAGES_FILE="${PACKAGES_FILE:-$REPO_DIR/packages/25.12.txt}"
 PACKAGES_FILE="$(cd "$(dirname "$PACKAGES_FILE")" && pwd)/$(basename "$PACKAGES_FILE")"
-BUILD_LABEL_PREFIX="${BUILD_LABEL_PREFIX:-xr30-nand-imagebuilder-$IMMORTALWRT_VERSION}"
+if [[ -n "${OPENWRT_SERIES:-}" ]]; then
+    BUILD_LABEL_PREFIX="${BUILD_LABEL_PREFIX:-xr30-nand-openwrt-$IB_VERSION-imagebuilder}"
+else
+    BUILD_LABEL_PREFIX="${BUILD_LABEL_PREFIX:-xr30-nand-imagebuilder-$IMMORTALWRT_VERSION}"
+fi
 BUILD_LABEL="${BUILD_LABEL:-${BUILD_LABEL_PREFIX}-$(date +%Y%m%d)}"
 MIRROR="${MIRROR:-https://downloads.immortalwrt.org}"
 

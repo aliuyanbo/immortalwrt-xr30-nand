@@ -41,12 +41,9 @@ jobs:
       - name: Build OpenWrt 25.12 ImageBuilder firmware
         env:
           MIRROR: https://downloads.openwrt.org
-          IB_SUBPATH: releases/25.12.7/targets/mediatek/filogic
-          IB_TARBALL: openwrt-imagebuilder-25.12.7-mediatek-filogic.Linux-x86_64.tar.zst
-          IB_DIR_PREFIX: openwrt-imagebuilder
+          OPENWRT_SERIES: 25.12
           PROFILE: cmcc_rax3000m
           PACKAGES_FILE: packages/openwrt-25.12.txt
-          BUILD_LABEL_PREFIX: xr30-nand-openwrt-25.12-imagebuilder
         run: ./scripts/build-ib.sh
 
       - name: Upload firmware artifact
@@ -64,6 +61,6 @@ jobs:
           tag_name: xr30-nand-openwrt-25.12-imagebuilder-${{ github.run_number }}
           name: XR30 NAND OpenWrt 25.12 ImageBuilder (run ${{ github.run_number }})
           body: |
-            CMCC XR30 NAND firmware built with the official OpenWrt 25.12.7 ImageBuilder.
+            CMCC XR30 NAND firmware built with the newest official OpenWrt 25.12 series ImageBuilder.
             Verify SHA256SUMS before flashing.
           files: release/*
