@@ -39,6 +39,8 @@ jobs:
         run: chmod +x scripts/*.sh
 
       - name: Build mtwifi firmware
+        env:
+          XR30_PATCH_DIR: patches/mtwifi
         run: ./scripts/build-mtwifi.sh
 
       - name: Upload firmware artifact
