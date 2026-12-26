@@ -39,7 +39,7 @@ fi
 cp "$CONFIG_FILE" .config
 make defconfig
 
-make download -j"$(nproc)" || make download -j2
+make download -j1 V=s
 if ! make -j"$(nproc)"; then
     echo "Parallel build failed; retrying with verbose single-thread output." >&2
     make -j1 V=s
