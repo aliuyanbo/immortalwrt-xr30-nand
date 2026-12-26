@@ -2,12 +2,17 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-IMMORTALWRT_VERSION="${IMMORTALWRT_VERSION:-25.12.2}"
-IB_SUBPATH="${IB_SUBPATH:-releases/$IMMORTALWRT_VERSION/targets/mediatek/filogic}"
-IB_TARBALL="${IB_TARBALL:-immortalwrt-imagebuilder-$IMMORTALWRT_VERSION-mediatek-filogic.Linux-x86_64.tar.zst}"
+IMMORTALWRT_VERSION="${IMMORTALWRT_VERSION:-snapshot}"
+if [[ "$IMMORTALWRT_VERSION" == "snapshot" ]]; then
+    IB_SUBPATH="${IB_SUBPATH:-snapshots/targets/mediatek/filogic}"
+    IB_TARBALL="${IB_TARBALL:-immortalwrt-imagebuilder-mediatek-filogic.Linux-x86_64.tar.zst}"
+else
+    IB_SUBPATH="${IB_SUBPATH:-releases/$IMMORTALWRT_VERSION/targets/mediatek/filogic}"
+    IB_TARBALL="${IB_TARBALL:-immortalwrt-imagebuilder-$IMMORTALWRT_VERSION-mediatek-filogic.Linux-x86_64.tar.zst}"
+fi
 PROFILE="${PROFILE:-cmcc_rax3000m}"
-PACKAGES_FILE="${PACKAGES_FILE:-$REPO_DIR/packages/$IMMORTALWRT_VERSION.txt}"
-BUILD_LABEL="${BUILD_LABEL:-xr30-nand-$IMMORTALWRT_VERSION}"
+PACKAGES_FILE="${PACKAGES_FILE:-$REPO_DIR/packages/25.12.txt}"
+BUILD_LABEL="${BUILD_LABEL:-xr30-nand-imagebuilder-$IMMORTALWRT_VERSION-$(date +%Y%m%d)}"
 MIRROR="${MIRROR:-https://downloads.immortalwrt.org}"
 
 if [[ ! -f "$PACKAGES_FILE" ]]; then
@@ -52,6 +57,14 @@ find "$OUTPUT_DIR" -maxdepth 1 -type f -name '*sysupgrade.itb' -print0 |
 find "$OUTPUT_DIR" -maxdepth 1 -type f -name '*.manifest' -print0 |
   while IFS= read -r -d '' file; do
       cp -v "$file" "$REPO_DIR/release/${BUILD_LABEL}.manifest"
+  done
+find "$OUTPUT_DIR" -maxdepth 1 -type f -name '*nand-preloader.bin' -print0 |
+  while IFS= read -r -d '' file; do
+      cp -v "$file" "$REPO_DIR/release/${BUILD_LABEL}-nand-preloader.bin"
+  done
+find "$OUTPUT_DIR" -maxdepth 1 -type f -name '*nand-bl31-uboot.fip' -print0 |
+  while IFS= read -r -d '' file; do
+      cp -v "$file" "$REPO_DIR/release/${BUILD_LABEL}-nand-bl31-uboot.fip"
   done
 
 FWTOOL="$IB_DIR/staging_dir/host/bin/fwtool"
