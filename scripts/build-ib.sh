@@ -13,7 +13,8 @@ fi
 PROFILE="${PROFILE:-cmcc_rax3000m}"
 PACKAGES_FILE="${PACKAGES_FILE:-$REPO_DIR/packages/25.12.txt}"
 PACKAGES_FILE="$(cd "$(dirname "$PACKAGES_FILE")" && pwd)/$(basename "$PACKAGES_FILE")"
-BUILD_LABEL="${BUILD_LABEL:-xr30-nand-imagebuilder-$IMMORTALWRT_VERSION-$(date +%Y%m%d)}"
+BUILD_LABEL_PREFIX="${BUILD_LABEL_PREFIX:-xr30-nand-imagebuilder-$IMMORTALWRT_VERSION}"
+BUILD_LABEL="${BUILD_LABEL:-${BUILD_LABEL_PREFIX}-$(date +%Y%m%d)}"
 MIRROR="${MIRROR:-https://downloads.immortalwrt.org}"
 
 if [[ ! -f "$PACKAGES_FILE" ]]; then
@@ -34,7 +35,8 @@ curl -fsSL --retry 3 --connect-timeout 15 --max-time 900 "$MIRROR/$IB_SUBPATH/$I
 sha256sum -c ib.sha256
 
 tar -I zstd -xf ib.tar.zst
-IB_DIR="$(find . -maxdepth 1 -type d -name 'immortalwrt-imagebuilder-*' | head -n 1)"
+IB_DIR_PREFIX="${IB_DIR_PREFIX:-immortalwrt-imagebuilder}"
+IB_DIR="$(find . -maxdepth 1 -type d -name "$IB_DIR_PREFIX-*" | head -n 1)"
 : "${IB_DIR:?Extracted ImageBuilder directory not found}"
 IB_DIR="$(cd "$IB_DIR" && pwd)"
 
