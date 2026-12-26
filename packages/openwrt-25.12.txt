@@ -35,8 +35,3 @@ kmod-zram
 zram-swap
 ucode-mod-digest
 sing-box-tiny
-
-v2raya
-v2ray-core
-luci-app-v2raya
-luci-i18n-v2raya-zh-cn

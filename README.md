@@ -22,7 +22,7 @@ This repository builds custom CMCC XR30 NAND firmware without forking ImmortalWr
 - Always resolves the newest official OpenWrt release in the `25.12` series.
 - Builds the `cmcc_rax3000m` profile and applies the small XR30 NAND LED overlay.
 - Package list is `packages/openwrt-25.12.txt`.
-- Includes LuCI Simplified Chinese and the official `v2rayA` proxy UI. OpenClash is not in the official OpenWrt package feeds.
+- Includes LuCI Simplified Chinese. OpenClash is not included because it is not in the official OpenWrt package feeds.
 
 ### MTWiFi 25.12 source build
 
