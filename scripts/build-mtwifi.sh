@@ -23,6 +23,18 @@ cd "$WORK_DIR"
 git clone --depth=1 --branch "$UPSTREAM_BRANCH" "$UPSTREAM_REPO" src
 cd src
 
+# The mtwifi branch references a bundled datconf source archive that is absent
+# from the normal OpenWrt/ImmortalWrt source mirrors. Fetch the exact committed
+# copy from the original mt798x source repository before building.
+DATCONF_FILE="datconf-6bb733f7.tar.bz2"
+DATCONF_URL="https://raw.githubusercontent.com/hanwckf/immortalwrt-mt798x/ec1e64bfe4f24198553f53689239d03f9d701ec0/dl/datconf-6bb733f7.tar.bz2"
+DATCONF_SHA256="c1632b1950407e731c8a36b14d50d6e04bed7e7218938283e06e16ac9050d20b"
+mkdir -p src/dl
+if [[ ! -f "src/dl/$DATCONF_FILE" ]]; then
+    curl -fL --retry 3 -o "src/dl/$DATCONF_FILE" "$DATCONF_URL"
+fi
+printf '%s  %s\n' "$DATCONF_SHA256" "src/dl/$DATCONF_FILE" | sha256sum -c -
+
 if compgen -G "$XR30_PATCH_DIR/*.patch" >/dev/null; then
     git apply --3way "$XR30_PATCH_DIR"/*.patch
 fi
@@ -33,6 +45,8 @@ fi
 cp "$CONFIG_FILE" .config
 ./mtwifi_config/import-mtwifi-config.sh "$MTWIFI_TARGET"
 make defconfig
+
+make download -j1 V=s
 
 if ! make -j"$(nproc)"; then
     echo "Parallel build failed; retrying with verbose single-thread output." >&2
