@@ -51,6 +51,7 @@ if [[ -z "$BASE_FILES_APK" ]]; then
 fi
 : "${BASE_FILES_APK:?base-files APK not found}"
 
+mkdir -p "$TMP_DIR/base-files"
 "$APK_BIN" extract --allow-untrusted --destination "$TMP_DIR/base-files" "$BASE_FILES_APK"
 
 mkdir -p "$REPO_DIR/files/etc/board.d" "$REPO_DIR/files/lib/upgrade"
