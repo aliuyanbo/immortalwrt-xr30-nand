@@ -40,7 +40,7 @@ jobs:
           UPSTREAM_REPO: https://github.com/immortalwrt/immortalwrt.git
           UPSTREAM_BRANCH: openwrt-25.12
           CONFIG_FILE: configs/source-25.12.config
-          PATCH_DIR: patches/immortalwrt-25.12
+          XR30_PATCH_DIR: patches/immortalwrt-25.12
           BUILD_LABEL: xr30-nand-25.12-source
         run: ./scripts/build-source.sh
 
