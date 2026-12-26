@@ -6,37 +6,23 @@ This repository builds custom CMCC XR30 NAND firmware without forking ImmortalWr
 
 | Workflow | Upstream | Branch | Build type | Device |
 |---|---|---|---|---|
-| `build-25.12.yml` | [`immortalwrt/immortalwrt`](https://github.com/immortalwrt/immortalwrt) | official **ImmortalWrt 25.12.2** ImageBuilder | ImageBuilder build | CMCC XR30 NAND |
+| `build-25.12.yml` | [`immortalwrt/immortalwrt`](https://github.com/immortalwrt/immortalwrt) | `openwrt-25.12` | full source build | CMCC XR30 NAND |
 | `build-mtwifi-25.12.yml` | [`padavanonly/immortalwrt-mt798x-mtwifi`](https://github.com/padavanonly/immortalwrt-mt798x-mtwifi) | `openwrt-25.12-flowoffload-mtwifi` | full source build with MTWiFi driver | CMCC XR30 NAND |
 
-### Standard 25.12 build
+### Standard 25.12 source build
 
-- Uses the official **25.12.2** ImageBuilder.
-- Does **not** build from source.
-- Applies the XR30 NAND DTB overlay on top of the upstream RAX3000M NAND base.
-- Package list comes from `packages/25.12.txt`.
+- Clones `immortalwrt/immortalwrt` branch `openwrt-25.12`.
+- Applies the XR30 NAND patch from `patches/immortalwrt-25.12/`.
+- Uses `configs/source-25.12.config`.
+- Always builds the latest commit on that branch.
 
-### MTWiFi 25.12 build
+### MTWiFi 25.12 source build
 
 - Clones the `padavanonly/immortalwrt-mt798x-mtwifi` repository.
 - Uses branch `openwrt-25.12-flowoffload-mtwifi`.
 - Applies the XR30 NAND patch from `patches/mtwifi/`.
 - Imports MTWiFi settings with `mtwifi_config/import-mtwifi-config.sh mt7981`.
 - Package/config base comes from `configs/mtwifi-25.12.config`.
-
-## Local builds
-
-Standard ImageBuilder build:
-
-```bash
-IMMORTALWRT_VERSION=25.12.2 ./scripts/build-ib.sh
-```
-
-MTWiFi source build:
-
-```bash
-UPSTREAM_BRANCH=openwrt-25.12-flowoffload-mtwifi ./scripts/build-mtwifi.sh
-```
 
 ## Output
 
