@@ -55,7 +55,7 @@ fi
 
 mkdir -p "$REPO_DIR/files/etc/board.d" "$REPO_DIR/files/lib/upgrade"
 for rel in etc/board.d/02_network lib/upgrade/platform.sh; do
-    awk '{print} /cmcc,rax3000m\|\/{print "\tcmcc,xr30*|\"}' "$TMP_DIR/base-files/$rel" > "$REPO_DIR/files/$rel"
+    awk '{print} /cmcc,rax3000m\|\\/{print "\tcmcc,xr30*|\\"}' "$TMP_DIR/base-files/$rel" > "$REPO_DIR/files/$rel"
     chmod +x "$REPO_DIR/files/$rel"
 done
 
