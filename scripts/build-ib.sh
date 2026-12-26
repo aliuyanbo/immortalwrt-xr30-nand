@@ -20,7 +20,7 @@ trap 'rm -rf "$WORK_DIR"' EXIT
 cd "$WORK_DIR"
 
 SHA256SUMS="$(curl -fsSL --retry 3 --connect-timeout 15 "$MIRROR/$IB_SUBPATH/sha256sums")"
-EXPECTED_SHA="$(printf '%s\n' "$SHA256SUMS" | awk -v f="$IB_TARBALL" '$2 == f || $2 == "*" f {print $1; exit}')"
+EXPECTED_SHA="$(awk -v f="$IB_TARBALL" '$2 == f || $2 == "*" f {print $1; exit}' <<< "$SHA256SUMS")"
 [[ -n "$EXPECTED_SHA" ]] || { echo "Unable to resolve checksum for $IB_TARBALL" >&2; exit 1; }
 
 printf '%s  ib.tar.zst\n' "$EXPECTED_SHA" > ib.sha256
