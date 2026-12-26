@@ -30,6 +30,9 @@ jobs:
           sudo apt-get -qq update
           sudo apt-get -qq install -y zstd jq device-tree-compiler
 
+      - name: Make scripts executable
+        run: chmod +x scripts/*.sh
+
       - name: Build XR30 NAND firmware
         env:
           IMMORTALWRT_VERSION: 25.12.2
