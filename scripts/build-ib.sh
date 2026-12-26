@@ -12,6 +12,7 @@ else
 fi
 PROFILE="${PROFILE:-cmcc_rax3000m}"
 PACKAGES_FILE="${PACKAGES_FILE:-$REPO_DIR/packages/25.12.txt}"
+PACKAGES_FILE="$(cd "$(dirname "$PACKAGES_FILE")" && pwd)/$(basename "$PACKAGES_FILE")"
 BUILD_LABEL="${BUILD_LABEL:-xr30-nand-imagebuilder-$IMMORTALWRT_VERSION-$(date +%Y%m%d)}"
 MIRROR="${MIRROR:-https://downloads.immortalwrt.org}"
 
