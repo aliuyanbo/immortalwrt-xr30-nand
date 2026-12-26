@@ -8,7 +8,7 @@ CONFIG_FILE="${CONFIG_FILE:-$REPO_DIR/configs/source-25.12.config}"
 CONFIG_FILE="$(cd "$(dirname "$CONFIG_FILE")" && pwd)/$(basename "$CONFIG_FILE")"
 XR30_PATCH_DIR="${XR30_PATCH_DIR:-$REPO_DIR/patches/immortalwrt-25.12}"
 XR30_PATCH_DIR="$(cd "$(dirname "$XR30_PATCH_DIR")" && pwd)/$(basename "$XR30_PATCH_DIR")"
-BUILD_LABEL="${BUILD_LABEL:-xr30-nand-25.12-source}"
+BUILD_LABEL="${BUILD_LABEL:-xr30-nand-immortalwrt-25.12-source-$(date +%Y%m%d)}"
 
 if [[ ! -f "$CONFIG_FILE" ]]; then
     echo "Config not found: $CONFIG_FILE" >&2
@@ -37,6 +37,12 @@ fi
     luci-app-upnp luci-i18n-upnp-zh-cn
 
 cp "$CONFIG_FILE" .config
+if [[ -n "${XR30_DL_CACHE_DIR:-}" ]]; then
+    echo "CONFIG_DOWNLOAD_FOLDER=\"$XR30_DL_CACHE_DIR\"" >> .config
+fi
+if [[ -n "${XR30_CCACHE_DIR:-}" ]]; then
+    echo "CONFIG_CCACHE_DIR=\"$XR30_CCACHE_DIR\"" >> .config
+fi
 make defconfig
 
 make download -j1 V=s

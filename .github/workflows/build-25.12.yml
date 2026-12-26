@@ -5,8 +5,11 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - '**.md'
+    paths:
+      - 'configs/source-25.12.config'
+      - 'patches/immortalwrt-25.12/**'
+      - 'scripts/build-source.sh'
+      - '.github/workflows/build-25.12.yml'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -17,7 +20,7 @@ permissions:
 
 jobs:
   build:
-    name: Build XR30 NAND (ImmortalWrt 25.12 source)
+    name: Build XR30 NAND ImmortalWrt 25.12 source
     runs-on: ubuntu-24.04
     timeout-minutes: 300
 
@@ -35,13 +38,32 @@ jobs:
       - name: Make scripts executable
         run: chmod +x scripts/*.sh
 
+      - name: Cache OpenWrt downloads
+        uses: actions/cache@v4
+        with:
+          path: .openwrt/dl/source
+          key: openwrt-dl-source-${{ github.ref }}-${{ hashFiles('configs/source-25.12.config') }}-${{ hashFiles('patches/immortalwrt-25.12/**') }}
+          restore-keys: |
+            openwrt-dl-source-${{ github.ref }}-*
+          save-always: true
+
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: .openwrt/ccache/source
+          key: openwrt-ccache-source-${{ github.ref }}-${{ hashFiles('configs/source-25.12.config') }}-${{ hashFiles('patches/immortalwrt-25.12/**') }}
+          restore-keys: |
+            openwrt-ccache-source-${{ github.ref }}-*
+          save-always: true
+
       - name: Build source firmware
         env:
+          XR30_DL_CACHE_DIR: ${{ github.workspace }}/.openwrt/dl/source
+          XR30_CCACHE_DIR: ${{ github.workspace }}/.openwrt/ccache/source
           UPSTREAM_REPO: https://github.com/immortalwrt/immortalwrt.git
           UPSTREAM_BRANCH: openwrt-25.12
           CONFIG_FILE: configs/source-25.12.config
           XR30_PATCH_DIR: patches/immortalwrt-25.12
-          BUILD_LABEL: xr30-nand-25.12-source
         run: ./scripts/build-source.sh
 
       - name: Upload firmware artifact

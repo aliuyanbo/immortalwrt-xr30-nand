@@ -27,3 +27,10 @@ This repository builds custom CMCC XR30 NAND firmware without forking ImmortalWr
 ## Output
 
 All builds write artifacts to `release/` and upload a GitHub release on successful `main` builds.
+
+Firmware filenames use a build date suffix, for example:
+
+- `xr30-nand-immortalwrt-25.12-source-20261226-sysupgrade.itb`
+- `xr30-nand-immortalwrt-25.12-mtwifi-20261226-sysupgrade.itb`
+
+The workflows cache OpenWrt downloads and `ccache` separately for the standard and MTWiFi builds.

@@ -1,4 +1,4 @@
-name: Build XR30 NAND mtwifi ImmortalWrt 25.12
+name: Build XR30 NAND ImmortalWrt 25.12 mtwifi
 
 on:
   workflow_dispatch:
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   build:
-    name: Build XR30 NAND mtwifi (ImmortalWrt 25.12)
+    name: Build XR30 NAND ImmortalWrt 25.12 mtwifi
     runs-on: ubuntu-24.04
     timeout-minutes: 300
 
@@ -38,15 +38,35 @@ jobs:
       - name: Make scripts executable
         run: chmod +x scripts/*.sh
 
+      - name: Cache OpenWrt downloads
+        uses: actions/cache@v4
+        with:
+          path: .openwrt/dl/mtwifi
+          key: openwrt-dl-mtwifi-${{ github.ref }}-${{ hashFiles('configs/mtwifi-25.12.config') }}-${{ hashFiles('patches/mtwifi/**') }}
+          restore-keys: |
+            openwrt-dl-mtwifi-${{ github.ref }}-*
+          save-always: true
+
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: .openwrt/ccache/mtwifi
+          key: openwrt-ccache-mtwifi-${{ github.ref }}-${{ hashFiles('configs/mtwifi-25.12.config') }}-${{ hashFiles('patches/mtwifi/**') }}
+          restore-keys: |
+            openwrt-ccache-mtwifi-${{ github.ref }}-*
+          save-always: true
+
       - name: Build mtwifi firmware
         env:
+          XR30_DL_CACHE_DIR: ${{ github.workspace }}/.openwrt/dl/mtwifi
+          XR30_CCACHE_DIR: ${{ github.workspace }}/.openwrt/ccache/mtwifi
           XR30_PATCH_DIR: patches/mtwifi
         run: ./scripts/build-mtwifi.sh
 
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v4
         with:
-          name: xr30-nand-mtwifi-immortalwrt-25.12-${{ github.run_number }}
+          name: xr30-nand-immortalwrt-25.12-mtwifi-${{ github.run_number }}
           path: release/*
           if-no-files-found: error
           retention-days: 30
@@ -55,8 +75,8 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: xr30-nand-mtwifi-immortalwrt-25.12-${{ github.run_number }}
-          name: XR30 NAND mtwifi ImmortalWrt 25.12 (run ${{ github.run_number }})
+          tag_name: xr30-nand-immortalwrt-25.12-mtwifi-${{ github.run_number }}
+          name: XR30 NAND ImmortalWrt 25.12 mtwifi (run ${{ github.run_number }})
           body: |
             CMCC XR30 NAND firmware built from `padavanonly/immortalwrt-mt798x-mtwifi`
             branch `openwrt-25.12-flowoffload-mtwifi`.

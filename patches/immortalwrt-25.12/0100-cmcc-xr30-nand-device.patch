@@ -18,7 +18,7 @@ index 0000000..0dd2d75
 +
 +/ {
 +	model = "CMCC XR30 NAND";
-+	compatible = "cmcc,xr30-nand", "mediatek,mt7981";
++	compatible = "cmcc,xr30-nand", "cmcc,rax3000m", "mediatek,mt7981";
 +
 +	aliases {
 +		led-boot = &red_led;
@@ -156,6 +156,17 @@ index 0000000..0dd2d75
 +
 +&wifi {
 +	status = "okay";
++
++	#address-cells = <1>;
++	#size-cells = <0>;
++	nvmem-cells = <&eeprom_factory_0>;
++	nvmem-cell-names = "eeprom";
++
++	band@1 {
++		reg = <1>;
++		nvmem-cells = <&macaddr_factory_a 0>;
++		nvmem-cell-names = "mac-address";
++	};
 +};
 +
 +&xhci {
@@ -226,6 +237,12 @@ index 0000000..0dd2d75
 +
 +					eeprom_factory_0: eeprom@0 {
 +						reg = <0x0 0x1000>;
++					};
++
++					macaddr_factory_a: macaddr@a {
++						compatible = "mac-base";
++						reg = <0xa 0x6>;
++						#nvmem-cell-cells = <1>;
 +					};
 +
 +					macaddr_factory_24: macaddr@24 {
