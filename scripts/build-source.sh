@@ -6,8 +6,8 @@ UPSTREAM_REPO="${UPSTREAM_REPO:-https://github.com/immortalwrt/immortalwrt.git}"
 UPSTREAM_BRANCH="${UPSTREAM_BRANCH:-openwrt-25.12}"
 CONFIG_FILE="${CONFIG_FILE:-$REPO_DIR/configs/source-25.12.config}"
 CONFIG_FILE="$(cd "$(dirname "$CONFIG_FILE")" && pwd)/$(basename "$CONFIG_FILE")"
-PATCH_DIR="${PATCH_DIR:-$REPO_DIR/patches/immortalwrt-25.12}"
-PATCH_DIR="$(cd "$(dirname "$PATCH_DIR")" && pwd)/$(basename "$PATCH_DIR")"
+XR30_PATCH_DIR="${XR30_PATCH_DIR:-$REPO_DIR/patches/immortalwrt-25.12}"
+XR30_PATCH_DIR="$(cd "$(dirname "$XR30_PATCH_DIR")" && pwd)/$(basename "$XR30_PATCH_DIR")"
 BUILD_LABEL="${BUILD_LABEL:-xr30-nand-25.12-source}"
 
 if [[ ! -f "$CONFIG_FILE" ]]; then
@@ -22,8 +22,8 @@ cd "$WORK_DIR"
 git clone --depth=1 --branch "$UPSTREAM_BRANCH" "$UPSTREAM_REPO" src
 cd src
 
-if compgen -G "$PATCH_DIR/*.patch" >/dev/null; then
-    git apply --3way "$PATCH_DIR"/*.patch
+if compgen -G "$XR30_PATCH_DIR/*.patch" >/dev/null; then
+    git apply --3way "$XR30_PATCH_DIR"/*.patch
 fi
 
 ./scripts/feeds update packages luci
