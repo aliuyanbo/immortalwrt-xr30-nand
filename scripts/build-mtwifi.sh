@@ -52,7 +52,7 @@ if [[ -n "${XR30_CCACHE_DIR:-}" ]]; then
 fi
 make defconfig
 
-make download -j1 V=s
+make download -j"$(nproc)" V=s
 
 if ! make -j"$(nproc)"; then
     echo "Parallel build failed; retrying with verbose single-thread output." >&2
