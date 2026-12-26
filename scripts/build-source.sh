@@ -5,7 +5,9 @@ REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 UPSTREAM_REPO="${UPSTREAM_REPO:-https://github.com/immortalwrt/immortalwrt.git}"
 UPSTREAM_BRANCH="${UPSTREAM_BRANCH:-openwrt-25.12}"
 CONFIG_FILE="${CONFIG_FILE:-$REPO_DIR/configs/source-25.12.config}"
+CONFIG_FILE="$(cd "$(dirname "$CONFIG_FILE")" && pwd)/$(basename "$CONFIG_FILE")"
 PATCH_DIR="${PATCH_DIR:-$REPO_DIR/patches/immortalwrt-25.12}"
+PATCH_DIR="$(cd "$(dirname "$PATCH_DIR")" && pwd)/$(basename "$PATCH_DIR")"
 BUILD_LABEL="${BUILD_LABEL:-xr30-nand-25.12-source}"
 
 if [[ ! -f "$CONFIG_FILE" ]]; then
