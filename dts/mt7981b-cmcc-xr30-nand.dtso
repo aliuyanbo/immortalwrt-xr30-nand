@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+// CMCC XR30 NAND overlay on top of the upstream CMCC RAX3000M NAND DTB.
+// Keep this file small; only real XR30 differences should live here.
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			model = "CMCC XR30 NAND";
+			compatible = "cmcc,xr30-nand", "cmcc,rax3000m", "mediatek,mt7981";
+			label-mac-device = <&gmac1>;
+		};
+	};
+
+	fragment@1 {
+		target-path = "/aliases";
+		__overlay__ {
+			led-upgrade = <&red_led>;
+		};
+	};
+
+	fragment@2 {
+		target = <&green_led>;
+		__overlay__ {
+			color = <0>;
+			gpios = <&pio 34 1>;
+		};
+	};
+
+	fragment@3 {
+		target-path = "/gpio-leds/led-1";
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+
+	fragment@4 {
+		target-path = "/soc/spi@1100a000/spi_nand@0/partitions/partition@580000";
+		__overlay__ {
+			reg = <0x580000 0x0>;
+		};
+	};
+};
