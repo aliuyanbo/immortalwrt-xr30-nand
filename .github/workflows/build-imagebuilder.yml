@@ -1,4 +1,4 @@
-name: Build XR30 NAND ImmortalWrt snapshot ImageBuilder
+name: Build XR30 NAND ImmortalWrt 25.12.2 ImageBuilder
 
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   build:
-    name: Build XR30 NAND ImmortalWrt snapshot ImageBuilder
+    name: Build XR30 NAND ImmortalWrt 25.12.2 ImageBuilder
     runs-on: ubuntu-24.04
     timeout-minutes: 60
 
@@ -40,7 +40,7 @@ jobs:
 
       - name: Build ImageBuilder firmware
         env:
-          IMMORTALWRT_VERSION: snapshot
+          IMMORTALWRT_VERSION: 25.12.2
           PROFILE: cmcc_rax3000m
           PACKAGES_FILE: packages/25.12.txt
         run: ./scripts/build-ib.sh
@@ -48,7 +48,7 @@ jobs:
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v4
         with:
-          name: xr30-nand-immortalwrt-imagebuilder-snapshot-${{ github.run_number }}
+          name: xr30-nand-immortalwrt-imagebuilder-25.12.2-${{ github.run_number }}
           path: release/*
           if-no-files-found: error
           retention-days: 30
@@ -57,9 +57,9 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: xr30-nand-imagebuilder-snapshot-${{ github.run_number }}
-          name: XR30 NAND ImmortalWrt snapshot ImageBuilder (run ${{ github.run_number }})
+          tag_name: xr30-nand-imagebuilder-25.12.2-${{ github.run_number }}
+          name: XR30 NAND ImmortalWrt 25.12.2 ImageBuilder (run ${{ github.run_number }})
           body: |
-            CMCC XR30 NAND firmware built from the official ImmortalWrt snapshot ImageBuilder.
+            CMCC XR30 NAND firmware built from the official ImmortalWrt 25.12.2 ImageBuilder.
             The firmware name includes a build date suffix.
           files: release/*
